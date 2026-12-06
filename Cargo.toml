@@ -1,0 +1,28 @@
+[package]
+name = "valtop"
+version = "0.1.0"
+edition = "2021"
+description = "Read-only terminal dashboard and alerting tool for Cosmos SDK, Gno.land, and EVM validators"
+license = "MIT"
+repository = "https://github.com/elangrr/valtop"
+keywords = ["validator", "cosmos", "gnoland", "evm", "tui"]
+categories = ["command-line-utilities", "network-programming"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+futures = "0.3"
+ratatui = "0.29"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.33"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
+wiremock = "0.6"
