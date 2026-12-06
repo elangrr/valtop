@@ -1,0 +1,77 @@
+# valtop configuration example
+# Copy to valtop.toml (or run `valtop --init`) and edit for your nodes.
+# valtop is strictly read-only: it never reads validator keys, signs messages, or broadcasts transactions.
+
+[general]
+# How often to poll validators and host metrics in TUI mode (seconds).
+poll_interval_secs = 10
+# Per-request HTTP timeout for RPC and REST calls (seconds).
+rpc_timeout_secs = 5
+# Collect local CPU, memory, disk, and load metrics.
+collect_host_metrics = true
+
+[thresholds]
+# Maximum allowed block lag behind a reference RPC before warning.
+max_sync_lag = 10
+# Minimum connected peer count before warning.
+min_peers = 5
+# Missed blocks in the signing window that trigger warning or critical states.
+missed_blocks_warn = 20
+missed_blocks_crit = 100
+# Warn when a scheduled chain upgrade is within this many blocks.
+upgrade_warn_blocks = 10000
+# Local host resource warning thresholds (percent).
+host_cpu_warn_pct = 85.0
+host_mem_warn_pct = 85.0
+host_disk_warn_pct = 85.0
+
+[alerts]
+# Set to true after configuring at least one channel below.
+enabled = false
+# Minimum seconds between repeated alerts for the same target and rule.
+cooldown_secs = 300
+# Send a recovery notice when a previously firing alert clears.
+notify_on_recovery = true
+
+# Any string starting with "env:" is read from that environment variable at runtime.
+[alerts.telegram]
+bot_token = "env:TELEGRAM_BOT_TOKEN"
+chat_id = "env:TELEGRAM_CHAT_ID"
+
+[alerts.discord]
+webhook_url = "env:DISCORD_WEBHOOK_URL"
+
+[alerts.webhook]
+url = "env:VALTOP_WEBHOOK_URL"
+bearer_token = "env:VALTOP_WEBHOOK_TOKEN"
+
+# Cosmos SDK / CometBFT validator
+[[validators]]
+name = "cosmoshub"
+chain = "cosmos"
+rpc_url = "http://127.0.0.1:26657"
+rest_url = "http://127.0.0.1:1317"
+reference_rpc_url = "https://rpc.cosmos.network"
+valoper_address = "cosmosvaloper1example000000000000000000000000000000"
+valcons_address = "cosmosvalcons1example000000000000000000000000000000"
+account_address = "cosmos1example0000000000000000000000000000000000"
+# Optional per-validator threshold overrides:
+# min_peers = 8
+# max_sync_lag = 5
+
+# Gno.land validator
+[[validators]]
+name = "gno-testnet"
+chain = "gno"
+rpc_url = "http://127.0.0.1:26657"
+reference_rpc_url = "https://rpc.gno.land:443"
+valcons_address = "g1example0000000000000000000000000000000"
+
+# EVM execution node / validator
+[[validators]]
+name = "ethereum-exec"
+chain = "evm"
+rpc_url = "http://127.0.0.1:8545"
+reference_rpc_url = "https://ethereum-rpc.publicnode.com"
+min_peers = 10
+max_sync_lag = 3
